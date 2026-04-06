@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html><!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETZLIX ELITE V30.0 - FINAL BY DAKSH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --accent: #E50914; --bg: #000; --gold: linear-gradient(45deg, #FFD700, #FFFACD, #FFA500, #FDB931, #8B6508); }
+        html { zoom: 0.7; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; margin: 0; user-select: none; }
+        ::-webkit-scrollbar { display: none; }
+
+        /* TV REMOTE FOCUS LOGIC */
+        .tv-focus { outline: 6px solid #fff !important; transform: scale(1.08) !important; z-index: 500 !important; box-shadow: 0 0 50px rgba(229,9,20,0.8); transition: 0.1s ease-out; }
+
+        #startup { position: fixed; inset: 0; background: #000; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .n-letter { font-size: 180px; font-weight: 900; color: var(--accent); animation: nDrop 1.2s ease-out forwards; }
+        @keyframes nDrop { 0% { transform: scale(3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .gold-shimmer { background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; background-size: 200% auto; font-weight: 900; text-transform: uppercase; }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .genre-bar { display: flex; overflow-x: auto; gap: 15px; padding: 20px 60px; background: #000; position: sticky; top: 95px; z-index: 5000; border-bottom: 1px solid #111; }
+        .genre-item { cursor: pointer; font-size: 14px; font-weight: 800; padding: 12px 30px; border-radius: 4px; border: 1px solid #333; white-space: nowrap; background: #111; color: #aaa; }
+        .genre-item.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .row-wrapper { position: relative; padding: 0 60px; margin-top: 40px; }
+        .row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 10px; }
+        .row-container { display: flex; overflow-x: auto; gap: 20px; padding: 20px 0; scroll-behavior: smooth; }
+        
+        .movie-card { width: 230px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid #222; background: #111; position: relative; transition: 0.2s; }
+        .badge { position: absolute; font-size: 12px; padding: 4px 10px; border-radius: 4px; font-weight: 900; z-index: 20; }
+        .duration-badge { top: 12px; left: 12px; background: #004dcf; color: white; }
+        .hd-badge { top: 12px; right: 12px; background: #008000; color: white; }
+        .imdb-badge { bottom: 12px; right: 12px; background: #f5c518; color: black; }
+
+        .rank-box { position: relative; width: 280px; height: 380px; flex-shrink: 0; margin-left: 70px; }
+        .rank-num { position: absolute; left: -65px; bottom: -20px; font-size: 230px; font-weight: 900; color: #000; -webkit-text-stroke: 4px rgba(255,255,255,0.6); z-index: 5; }
+        .rank-img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; position: relative; z-index: 10; }
+        
+        .more-btn { color: #E50914; font-weight: 900; font-size: 18px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div id="startup"><div class="n-letter italic">N</div><div class="gold-shimmer text-3xl mt-5">MADE BY DAKSH</div></div>
+
+    <div id="app" style="display: none;">
+        <header class="sticky top-0 z-[6000] bg-black p-6 flex items-center justify-between px-16 border-b border-zinc-900">
+            <span class="font-black italic text-5xl text-red-600 tracking-tighter" onclick="location.reload()">NETZLIX</span>
+            <div class="flex items-center gap-6"><p class="text-white font-bold">DAKSH TV PRO</p><img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" class="w-14 h-14 rounded border-2 border-red-600"></div>
+        </header>
+
+        <div id="heroBanner" class="h-[85vh] relative flex items-end p-24 bg-cover bg-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40"></div>
+            <div class="relative z-10"><h2 id="bannerTitle" class="text-8xl font-black italic uppercase mb-10"></h2><button id="mainPlayBtn" class="bg-white text-black px-16 py-5 rounded font-black text-2xl focusable">▶ WATCH NOW</button></div>
+        </div>
+
+        <div class="genre-bar" id="genreList"></div>
+        <div id="mainContent" class="space-y-10 pb-40"></div>
+        <footer class="bg-black border-t border-zinc-900 p-24 text-center">
+            <div class="gold-shimmer text-6xl mb-8">NETZLIX ELITE V30.0</div>
+            <p class="text-white font-black text-2xl mb-4 tracking-[6px]">DESIGNED & DEVELOPED BY DAKSH</p>
+        </footer>
+    </div>
+
+    <div id="infoPanel" class="fixed inset-0 bg-black z-[20000] hidden overflow-y-auto pb-32">
+        <div class="relative h-[70vh]"><img id="infoBannerImg" class="w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div></div>
+        <div class="px-24 -mt-32 relative z-10">
+            <h2 id="pTitle" class="text-7xl font-black italic mb-8 uppercase"></h2>
+            <div class="flex gap-4 mb-10">
+                <button id="playBtn" class="bg-white text-black px-24 py-6 rounded font-black text-3xl focusable">▶ PLAY NOW</button>
+                <button id="backBtn" class="bg-zinc-800 text-white px-10 py-6 rounded font-black text-3xl focusable" onclick="closeAllPanels()">BACK</button>
+            </div>
+            <div id="pMeta" class="flex gap-6 mb-10 items-center font-black text-2xl text-zinc-400"></div>
+            <p id="pDesc" class="text-zinc-300 text-2xl leading-relaxed max-w-4xl mb-20"></p>
+            
+            <h3 class="text-4xl font-black italic mb-10 border-l-8 border-red-600 pl-6 uppercase">More Like This</h3>
+            <div id="moreLikeThisContainer" class="flex overflow-x-auto gap-10"></div>
+        </div>
+    </div>
+
+    <script>
+        const sheetId = '17xeiQGg_k8u-O50NA2dceMXATAkV0Qc8X6y4BTOyYdc';
+        let movies = [];
+        const genreMaster = ["Home", "Movies", "TV Shows", "Action", "Anime", "Bollywood", "Hollywood", "South", "Horror", "Comedy", "Thriller", "Sci-Fi", "Adventure", "Crime", "Drama", "Fantasy", "Mystery", "Romance", "18+", "K-Drama", "Marvel", "DC", "Documentaries", "War", "Sport", "History", "Biopic", "Teen", "Supernatural", "Cyberpunk", "Space", "Classic", "Noir", "Animation", "Slasher", "Psychological", "Disaster", "Epics", "Gangster", "Martial Arts", "Spy", "Western", "Indie", "Cult", "Musical", "Family", "Kids"];
+
+        window.onload = () => { setTimeout(() => { document.getElementById('startup').style.display='none'; document.getElementById('app').style.display='block'; loadData(); }, 3000); };
+
+        async function loadData() {
+            const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=0&t=${Date.now()}`);
+            const csv = await res.text();
+            movies = csv.split(/\r?\n/).slice(1).map(r => {
+                const c = r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                const cl = (s) => s ? s.replace(/^"|"$/g, '').trim() : "";
+                return {
+                    title: cl(c[0]), poster: cl(c[1]), watch: cl(c[2]), genres: cl(c[3])?.toLowerCase() || "",
+                    rank: parseInt(cl(c[4])) || 99, banner: cl(c[5]) || cl(c[1]), desc: cl(c[6]) || 'Premium Content.',
+                    quality: cl(c[7]) || 'HD', type: cl(c[8])?.toLowerCase().includes('tv') ? 'tv' : 'movie',
+                    imdb: cl(c[9]) || '7.8', cast: cl(c[10]) || 'Various', duration: cl(c[11]) || 'HD',
+                    director: cl(c[12]) || 'Unknown', year: cl(c[13]) || '2026', rating: cl(c[14]) || '18+'
+                };
+            }).filter(m => m.title);
+            renderUI('Home');
+            initTVNavigation();
+        }
+
+        function renderUI(tag) {
+            const box = document.getElementById('mainContent'); box.innerHTML = "";
+            document.getElementById('genreList').innerHTML = genreMaster.map(g => `<div onclick="renderUI('${g}')" class="genre-item focusable ${tag===g?'active':''}">${g}</div>`).join('');
+            
+            if(tag === 'Home') {
+                // Continue Watching
+                const watched = JSON.parse(localStorage.getItem('netzlix_watched') || '[]');
+                if(watched.length > 0) box.innerHTML += createRow("Continue Watching", watched, false, "row-cw");
+
+                // Top 10 Movies Separate
+                box.innerHTML += createRow("Top 10 Global Movies", movies.filter(m => m.type === 'movie' && m.rank <= 10).sort((a,b)=>a.rank-b.rank), true, "r-m-top");
+                
+                // Top 10 TV Shows Separate
+                box.innerHTML += createRow("Top 10 Global TV Shows", movies.filter(m => m.type === 'tv' && m.rank <= 10).sort((a,b)=>a.rank-b.rank), true, "r-t-top");
+
+                // 80+ Genres Rows
+                genreMaster.slice(3).forEach((g,i) => {
+                    const f = movies.filter(m => m.genres.includes(g.toLowerCase())).slice(0,12);
+                    if(f.length) box.innerHTML += createRow(g, f, false, "r-"+i, true);
+                });
+            } else {
+                const filter = tag === 'Movies' ? movies.filter(m => m.type==='movie') : tag === 'TV Shows' ? movies.filter(m => m.type==='tv') : movies.filter(m => m.genres.includes(tag.toLowerCase()));
+                box.innerHTML = `<h2 class="px-16 text-6xl font-black italic uppercase border-l-[15px] border-red-600 ml-16 mt-10">${tag}</h2><div class="grid grid-cols-6 gap-10 p-16">${filter.map(m => createCard(m)).join('')}</div>`;
+            }
+            rotateHero();
+        }
+
+        function createRow(t, d, isR, id, hasMore = false) {
+            return `<div class="row-wrapper">
+                <div class="row-header">
+                    <h3 class="text-zinc-500 font-black uppercase text-2xl">${t}</h3>
+                    ${hasMore ? `<span class="more-btn focusable" onclick="renderUI('${t}')">More Title</span>` : ''}
+                </div>
+                <div class="row-container" id="${id}">${d.map((m,i) => isR ? `<div onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="rank-box focusable"><span class="rank-num">${i+1}</span><img src="${m.poster}" class="rank-img"></div>` : createCard(m)).join('')}</div>
+            </div>`;
+        }
+
+        function createCard(m) {
+            return `<div onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="movie-card focusable">
+                <div class="badge duration-badge">${m.duration}</div>
+                <div class="badge hd-badge">${m.quality}</div>
+                <div class="badge imdb-badge">★ ${m.imdb}</div>
+                <img src="${m.poster}" class="w-full h-[330px] object-cover">
+            </div>`;
+        }
+
+        function openInfo(t) {
+            const m = movies.find(x => x.title === t);
+            document.getElementById('pTitle').innerText = m.title;
+            document.getElementById('pDesc').innerText = m.desc;
+            document.getElementById('pMeta').innerHTML = `<span>${m.year}</span><span class="border px-2">${m.rating}</span><span>${m.quality}</span><span class="text-yellow-500">★ ${m.imdb}</span>`;
+            document.getElementById('infoBannerImg').src = m.banner;
+            document.getElementById('playBtn').onclick = () => {
+                let watched = JSON.parse(localStorage.getItem('netzlix_watched') || '[]');
+                watched = [m, ...watched.filter(x => x.title !== m.title)].slice(0, 10);
+                localStorage.setItem('netzlix_watched', JSON.stringify(watched));
+                window.open(m.watch, '_blank');
+            };
+            
+            const similar = movies.filter(x => x.genres.includes(m.genres.split(',')[0]) && x.title !== m.title).slice(0, 10);
+            document.getElementById('moreLikeThisContainer').innerHTML = similar.map(s => createCard(s)).join('');
+            document.getElementById('infoPanel').style.display = 'block';
+            setTimeout(() => { document.getElementById('playBtn').classList.add('tv-focus'); }, 100);
+        }
+
+        function closeAllPanels() { document.getElementById('infoPanel').style.display = 'none'; }
+
+        function rotateHero() {
+            const m = movies[Math.floor(Math.random() * movies.length)];
+            document.getElementById('heroBanner').style.backgroundImage = `url('${m.banner}')`;
+            document.getElementById('bannerTitle').innerText = m.title;
+        }
+
+        function initTVNavigation() {
+            document.addEventListener('keydown', (e) => {
+                const items = Array.from(document.querySelectorAll('.focusable')).filter(el => el.offsetParent !== null);
+                let current = document.querySelector('.tv-focus');
+                if (e.key === 'Escape' || e.key === 'Backspace') { if(document.getElementById('infoPanel').style.display==='block') closeAllPanels(); return; }
+                if (!current) { items[0].classList.add('tv-focus'); return; }
+                let idx = items.indexOf(current);
+                if (e.key === 'ArrowRight') idx = Math.min(idx + 1, items.length - 1);
+                if (e.key === 'ArrowLeft') idx = Math.max(idx - 1, 0);
+                if (e.key === 'ArrowDown') idx = Math.min(idx + 6, items.length - 1);
+                if (e.key === 'ArrowUp') idx = Math.max(idx - 6, 0);
+                if (e.key === 'Enter') current.click();
+                items.forEach(el => el.classList.remove('tv-focus'));
+                items[idx].classList.add('tv-focus');
+                items[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        }
+    </script>
+</body>
+</html>
+
